@@ -1,0 +1,140 @@
+:root {
+  --bg-paper: #faf6f0;
+  --bg-soft: #f2ebe1;
+  --ink: #2b2320;
+  --ink-muted: #6c5e56;
+  --accent-rose: #c78b97;
+  --accent-gold: #a97a46;
+  --accent-sage: #5d705c;
+  --maroon-deep: #3d161b;
+  --maroon-soft: #542027;
+  --border-soft: rgba(43, 35, 32, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: 'Noto Sans Myanmar', sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.font-serif-mm {
+  font-family: 'Noto Serif Myanmar', 'Cormorant Garamond', serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Noto Serif Myanmar', serif;
+}
+
+/* Subtle paper grain overlay */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(169, 122, 70, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(43, 35, 32, 0.025) 1px, transparent 0);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Reading progress bar */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #c78b97, #a97a46, #6d2831);
+  z-index: 60;
+  transition: width 0.1s linear;
+}
+
+/* Reveal animation */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-ready .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delicate drop cap */
+.story-lead::first-letter {
+  font-family: 'Noto Serif Myanmar', serif;
+  font-size: 2.3rem;
+  font-weight: 600;
+  float: left;
+  line-height: 1.1;
+  margin-right: 0.45rem;
+  color: var(--accent-gold);
+}
+
+/* Image frame polish */
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-card img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.photo-card:hover img {
+  transform: scale(1.035);
+}
+
+/* Ornamental divider */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  width: 48px;
+  background: currentColor;
+  opacity: 0.28;
+}
+
+/* Monastery dark chapter styling */
+.chapter-maroon {
+  background: linear-gradient(180deg, #2d1014 0%, #3d161b 45%, #2a0f13 100%);
+  color: #f6efe6;
+}
+
+/* Polaroid frame tilt */
+@media (min-width: 768px) {
+  .tilt-left { transform: rotate(-1.6deg); }
+  .tilt-right { transform: rotate(1.4deg); }
+  .tilt-left:hover, .tilt-right:hover { transform: rotate(0deg) translateY(-4px); }
+}
+.polaroid {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+}
+
+/* Soft line-height for Burmese script */
+.mm-body {
+  line-height: 2.05;
+}
+.mm-heading {
+  line-height: 1.55;
+}
+
+/* Keep content visible when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-ready .reveal { opacity: 1; transform: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
