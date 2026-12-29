@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="my" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="သက်သက် — ဘဝခရီး၏ ပုံပြင်တစ်ပုဒ်" />
+  <meta property="og:description" content="သက်သက်၏ ဘဝခရီးမှ အမှတ်တရပုံရိပ်များ" />
+  <meta property="og:image" content="images/social-preview.png" />
+  <meta property="og:image:alt" content="သက်သက်၏ ဘဝခရီး စာမျက်နှာ" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="images/social-preview.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>သက်သက် — ဘဝခရီး၏ ပုံပြင်တစ်ပုဒ် (Thet Thet's Life Story)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Myanmar:wght@300;400;500;600;700&family=Noto+Serif+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #faf6f0;
+      --bg-soft: #f2ebe1;
+      --ink: #2b2320;
+      --ink-muted: #6c5e56;
+      --accent-rose: #c78b97;
+      --accent-gold: #a97a46;
+      --accent-sage: #5d705c;
+      --maroon-deep: #3d161b;
+      --maroon-soft: #542027;
+      --border-soft: rgba(43, 35, 32, 0.11);
+    }
+
+    body.sepia-mode {
+      --bg-paper: #f3e9d9;
+      --bg-soft: #e9dcc7;
+      --ink: #2d2118;
+      --ink-muted: #685546;
+      --border-soft: rgba(45, 33, 24, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .font-serif-mm {
+      font-family: 'Noto Serif Myanmar', 'Cormorant Garamond', serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', 'Noto Serif Myanmar', serif;
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(169, 122, 70, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(43, 35, 32, 0.025) 1px, transparent 0);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Reading progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #c78b97, #a97a46, #6d2831);
+      z-index: 60;
+      transition: width 0.1s linear;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Delicate drop cap */
+    .story-lead::first-letter {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      float: left;
+      line-height: 1.1;
+      margin-right: 0.45rem;
+      color: var(--accent-gold);
+    }
+
+    /* Image frame polish */
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .photo-card img {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-card:hover img {
+      transform: scale(1.035);
+    }
+
+    /* Ornamental divider */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      height: 1px;
+      width: 48px;
+      background: currentColor;
+      opacity: 0.28;
+    }
+
+    /* Active nav pill */
+    .nav-pill.active {
+      background-color: var(--ink);
+      color: #faf6f0;
+    }
+
+    /* Monastery dark chapter styling */
+    .chapter-maroon {
+      background: linear-gradient(180deg, #2d1014 0%, #3d161b 45%, #2a0f13 100%);
+      color: #f6efe6;
+    }
+
+    /* Polaroid frame tilt */
+    @media (min-width: 768px) {
+      .tilt-left { transform: rotate(-1.6deg); }
+      .tilt-right { transform: rotate(1.4deg); }
+      .tilt-left:hover, .tilt-right:hover { transform: rotate(0deg) translateY(-4px); }
+    }
+    .polaroid {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    /* Soft line-height for Burmese script */
+    .mm-body {
+      line-height: 2.05;
+    }
+    .mm-heading {
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-[#d8b4a0]/40">
+
+  <!-- Reading Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Main Story View -->
+  <main id="story-view">
+
+    <!-- ==================== HERO / PROLOGUE ==================== -->
+    <section id="hero" class="relative min-h-[100svh] py-14 sm:py-20 px-4 sm:px-6 flex items-center">
+      <div class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-6 order-2 lg:order-1 text-center lg:text-left reveal visible">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#a97a46]/30 bg-[#a97a46]/5 text-[#8a6031] text-[11px] tracking-wider">
+            <span class="font-editorial italic text-sm">A Life Chronicle</span>
+            <span>•</span>
+            <span>ဘဝမှတ်တမ်း</span>
+          </div>
+
+          <h1 class="font-serif-mm text-3xl sm:text-5xl font-bold mm-heading tracking-tight text-[var(--ink)]">
+            သက်သက်
+            <span class="block font-editorial italic font-normal text-xl sm:text-2xl text-[#a97a46] mt-2">
+              Threads, Roads &amp; Stillness
+            </span>
+          </h1>
+
+          <p class="mm-body text-sm sm:text-[15px] text-[var(--ink-muted)] max-w-md mx-auto lg:mx-0">
+            ချည်မျှင်လေးတွေနဲ့ ဘဝကို ရပ်တည်ခဲ့တဲ့ နေ့ရက်တွေကနေ၊
+            ကမ္ဘာလောကကြီးရဲ့ လေပြေလေညင်းတွေဆီ ခရီးထွက်ခဲ့ပြီး၊
+            တစ်လတာ သီလရှင်ဝတ်ကာ စိတ်အေးချမ်းမှုကို ရှာဖွေပြီးနောက်
+            အခုအချိန်မှာတော့ ချစ်မြတ်နိုးရာ အပ်ချုပ်စက်လေးဆီ ပြန်လည်ရောက်ရှိနေတဲ့
+            သက်သက်ရဲ့ ဘဝပုံပြင်။
+          </p>
+
+          <!-- Chapter Preview Mini Index -->
+          <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-2 text-xs">
+            <a href="#chapter-1" class="px-4 py-2 rounded-full bg-[var(--ink)] text-[#faf6f0] hover:bg-[#4a3b34] transition-colors shadow-sm">
+              ပုံပြင်စဖတ်မယ် ↓
+            </a>
+            <button type="button" id="open-first-lightbox" class="px-4 py-2 rounded-full border border-[var(--border-soft)] bg-white/50 hover:bg-white transition-colors">
+              ပုံကြီးကြည့်ရန်
+            </button>
+          </div>
+
+          <div class="pt-4 grid grid-cols-3 gap-3 max-w-sm mx-auto lg:mx-0 border-t border-[var(--border-soft)]">
+            <a href="#chapter-1" class="group text-center lg:text-left pt-3">
+              <div class="font-editorial text-lg text-[#c78b97] group-hover:text-[#9c5a67] transition-colors">01</div>
+              <div class="text-[11px] text-[var(--ink-muted)]">အကျီချုပ်ခြင်း</div>
+            </a>
+            <a href="#chapter-2" class="group text-center lg:text-left pt-3">
+              <div class="font-editorial text-lg text-[#5d705c] group-hover:text-[#3d4d3c] transition-colors">02</div>
+              <div class="text-[11px] text-[var(--ink-muted)]">ခရီးသွားခြင်း</div>
+            </a>
+            <a href="#chapter-3" class="group text-center lg:text-left pt-3">
+              <div class="font-editorial text-lg text-[#6d2831] group-hover:text-[#4e1e24] transition-colors">03</div>
+              <div class="text-[11px] text-[var(--ink-muted)]">သီလရှင်ဝတ်ခြင်း</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Arch Portrait Frame -->
+        <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center reveal visible">
+          <div class="relative w-full max-w-sm sm:max-w-[390px]">
+            <!-- Soft halo ring -->
+            <div class="absolute -inset-3 rounded-t-[210px] rounded-b-3xl border border-[#a97a46]/25 pointer-events-none"></div>
+            <div class="photo-card rounded-t-[200px] rounded-b-2xl shadow-2xl shadow-[#3d161b]/10 border-4 border-white/80 bg-white aspect-[3/4]" data-photo-index="0">
+              <img src="images/photo-01.jpg" alt="သက်သက် - ပုဂံ/ဘုရားရှေ့ အမှတ်တရပုံ" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent p-5 pt-14 text-white">
+                <p class="font-editorial italic text-xs opacity-85">Prologue • အဖွင့်</p>
+                <p class="text-xs sm:text-sm font-medium mt-0.5">စံပယ်ပန်းဖြူလေးနဲ့ ငြိမ်းချမ်းတဲ့ အပြုံး</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Ornamental Break -->
+    <div class="py-6 text-[#a97a46]">
+      <div class="ornament text-xs font-editorial italic tracking-widest">Chapter One</div>
+    </div>
+
+    <!-- ==================== CHAPTER 1: SEWING / MAKING A LIVING ==================== -->
+    <section id="chapter-1" class="relative py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-[#f6ecee]/75 to-transparent">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Chapter Heading -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
+          <p class="text-xs tracking-widest text-[#b36f7d] font-medium">အခန်း (၁) — လက်ရာနှင့် ရပ်တည်မှု</p>
+          <h2 class="font-serif-mm text-2xl sm:text-4xl font-bold mm-heading">
+            ချည်မျှင်လေးတွေနဲ့<br class="hidden sm:inline" /> ဘဝကို ရပ်တည်ခဲ့စဉ်က
+          </h2>
+          <div class="w-12 h-[2px] bg-[#c78b97] mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Narrative Opening -->
+        <div class="mt-10 max-w-2xl mx-auto reveal">
+          <p class="mm-body text-sm sm:text-base text-[var(--ink)]/90 story-lead text-justify sm:text-left">
+            လူ့ဘဝမှာ ကိုယ့်ခြေထောက်ပေါ် ကိုယ်ရပ်တည်နိုင်ဖို့ သက်သက် ပထမဆုံး ရွေးချယ်ခဲ့တဲ့ အရာကတော့
+            “အကျီချုပ်ခြင်း” ပါပဲ။ အပ်တစ်ချောင်း၊ ချည်တစ်မျှင်နဲ့ ပိတ်စလေးတွေကို စိတ်ရှည်လက်ရှည်
+            တိုင်းထွာညှပ်စပ်ရင်း၊ ဝတ်ဆင်သူတိုင်း ကျက်သရေရှိစေမယ့် မြန်မာ့ရိုးရာ ဝတ်စုံလေးတွေကို
+            သူမရဲ့ လက်ဖဝါးနုနုလေးတွေနဲ့ ဖန်တီးခဲ့ပါတယ်။ ချုပ်ရိုးတိုင်းမှာ သူမရဲ့ ဇွဲနဲ့ ကြိုးစားမှုတွေ
+            ထင်ဟပ်နေသလို၊ အပ်ချုပ်စက်သံလေးဟာလည်း သူမဘဝရဲ့ အစဦး တေးသွားတစ်ပုဒ် ဖြစ်ခဲ့ပါတယ်။
+          </p>
+        </div>
+
+        <!-- Showcase of the 2 Handcrafted Outfits -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+          <!-- Outfit 1: Cream Floral -->
+          <article class="reveal group bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border border-[#c78b97]/20 shadow-lg shadow-[#c78b97]/10">
+            <div class="photo-card rounded-2xl aspect-[4/5] bg-[#f7f2ec]" data-photo-index="1">
+              <img src="images/photo-02.jpg" alt="သက်သက် ချုပ်လုပ်ထားသော အဖြူခံပန်းထိုး မြန်မာဝတ်စုံ" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-medium text-[#6c5e56] shadow-sm">
+                လက်ရာ (၁)
+              </span>
+            </div>
+            <div class="pt-4 px-1 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif-mm text-base sm:text-lg font-semibold">မုန့်နှစ်ရောင် ပန်းထိုးရိုးရာဝတ်စုံ</h3>
+                <span class="font-editorial italic text-xs text-[#a97a46]">Handcrafted</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[var(--ink-muted)] mm-body">
+                လည်ပင်းဟိုက်ဒီဇိုင်းမှာ လက်လုပ်ကြိုးချည်ကြယ်သီးလေးနဲ့ အနုစိတ် တန်ဆာဆင်ထားပြီး၊
+                လိမ္မော်နဲ့ အပြာရောင် ပန်းပွင့်လေးတွေ ပါဝင်တဲ့ ယဉ်ကျေးသိမ်မွေ့တဲ့ ဝမ်းဆက်လေးပါ။
+              </p>
+            </div>
+          </article>
+
+          <!-- Outfit 2: Pastel Pink Ethnic Pattern -->
+          <article class="reveal group bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border border-[#c78b97]/20 shadow-lg shadow-[#c78b97]/10 md:mt-10">
+            <div class="photo-card rounded-2xl aspect-[4/5] bg-[#f7eef0]" data-photo-index="2">
+              <img src="images/photo-03.jpg" alt="သက်သက် ချုပ်လုပ်ထားသော ပန်းရောင်ရိုးရာဒီဇိုင်း ဝတ်စုံ" class="w-full h-full object-cover" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-medium text-[#b36f7d] shadow-sm">
+                လက်ရာ (၂)
+              </span>
+            </div>
+            <div class="pt-4 px-1 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif-mm text-base sm:text-lg font-semibold">ပန်းရောင် ရိုးရာဆန်းသစ် ဝတ်စုံ</h3>
+                <span class="font-editorial italic text-xs text-[#b36f7d]">Detail Work</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[var(--ink-muted)] mm-body">
+                ရင်ဖုံးပေါ်က နူးညံ့တဲ့ ပန်းနုရောင် ကြိုးလိမ်ပန်းကွက်လက်ရာတွေကို တိုင်းရင်းသားရိုးရာ
+                အဆင်ဆန်းလေးနဲ့ တွဲဖက်ချုပ်လုပ်ထားတာမို့ ကြည့်လိုက်တာနဲ့ ချစ်စရာကောင်းလွန်းပါတယ်။
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Subtle Quote Card -->
+        <div class="mt-14 max-w-xl mx-auto text-center reveal">
+          <blockquote class="font-serif-mm text-sm sm:text-base italic text-[#6c5e56] mm-body px-6 py-5 rounded-2xl border border-[#c78b97]/25 bg-white/50">
+            “အပ်ချုပ်စက်သံလေးတွေဟာ ဘဝကို ရပ်တည်ဖို့ အားမာန်တွေ ပေးခဲ့သလို၊
+            ကိုယ့်လက်ရာကိုယ် ကျေနပ်ပီတိဖြစ်ရတဲ့ အခိုက်အတန့်တွေဟာ တန်ဖိုးမဖြတ်နိုင်ခဲ့ပါဘူး။”
+          </blockquote>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Ornamental Break -->
+    <div class="py-6 text-[#5d705c]">
+      <div class="ornament text-xs font-editorial italic tracking-widest">Chapter Two</div>
+    </div>
+
+    <!-- ==================== CHAPTER 2: TRAVELING ==================== -->
+    <section id="chapter-2" class="relative py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-transparent via-[#eef1eb]/80 to-transparent">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- Chapter Heading -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
+          <p class="text-xs tracking-widest text-[#5d705c] font-medium">အခန်း (၂) — ခရီးသွားခြင်းနှင့် အတွေ့အကြုံသစ်များ</p>
+          <h2 class="font-serif-mm text-2xl sm:text-4xl font-bold mm-heading">
+            ကမ္ဘာလောကကြီးရဲ့<br class="hidden sm:inline" /> လေပြေလေညင်းတွေဆီ
+          </h2>
+          <div class="w-12 h-[2px] bg-[#5d705c] mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Narrative Split + Polaroid Travel Journal -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Photo 1: Under the tree on painted bench -->
+          <div class="lg:col-span-6 reveal">
+            <div class="polaroid tilt-left bg-white p-3 sm:p-4 pb-6 rounded-xl shadow-xl shadow-[#3d4d3c]/12 border border-[#5d705c]/15 max-w-md mx-auto">
+              <div class="photo-card rounded-lg aspect-[3/4]" data-photo-index="3">
+                <img src="images/photo-04.jpg" alt="သစ်ပင်ရိပ်အောက် ခရီးသွားအမှတ်တရ" class="w-full h-full object-cover" />
+              </div>
+              <div class="pt-4 flex items-end justify-between gap-2 px-1">
+                <div>
+                  <p class="font-editorial italic text-xs text-[#5d705c]">Quiet Afternoon • နေ့လယ်ခင်း အေးအေးလေး</p>
+                  <p class="text-xs sm:text-[13px] text-[var(--ink)] mt-0.5">သစ်ပင်ရိပ်အောက်က အတွေးတွေနဲ့ ငြိမ်းချမ်းမှု</p>
+                </div>
+                <span class="text-[#5d705c]/60 text-lg">✦</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative Text -->
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <p class="mm-body text-sm sm:text-base text-[var(--ink)]/90 story-lead text-justify sm:text-left">
+              အလုပ်တွေကြားကနေ ကိုယ့်စိတ်ကိုယ် ပြန်လည်နားထောင်ဖို့ သက်သက်ဟာ ခရီးတွေ ထွက်ခဲ့ပါတယ်။
+              အရိပ်ကောင်းတဲ့ သစ်ပင်ကြီးအောက်မှာ ဖိနပ်ချွတ်ထိုင်ရင်း နေရောင်ခြည်နွေးနွေးလေးတွေကို
+              ခံစားခဲ့တယ်။ ခြေလှမ်းတိုင်းဟာ ဘဝရဲ့ အလှတရားတွေကို ပိုပြီးမြင်တတ်စေသလို၊
+              လောကကြီးရဲ့ ကျယ်ပြန့်မှုကိုလည်း သဘောပေါက်စေခဲ့ပါတယ်။
+            </p>
+            <p class="mm-body text-sm sm:text-base text-[var(--ink-muted)] text-justify sm:text-left">
+              ရိုးရှင်းတဲ့ ဝါးတဲလေးထဲမှာ ရေနွေးကြမ်းလေးသောက်ရင်း ဒေသခံအစားအစာတွေကို မြည်းစမ်းခဲ့ရတဲ့
+              အခိုက်အတန့်လေးတွေက သူမရဲ့ ရင်ထဲမှာ အေးချမ်းတဲ့ မှတ်တိုင်တွေ ဖြစ်လာခဲ့ပါတယ်။
+              ဒီခရီးစဉ်တွေကပဲ သူမကို နောက်တစ်ဆင့်ဖြစ်တဲ့ “အတွင်းစိတ် ငြိမ်းချမ်းမှု” ဆီ ဖြည်းဖြည်းချင်း
+              လမ်းပြပေးခဲ့တာပါ။
+            </p>
+
+            <!-- Travel Journal Meta Pills -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="px-3 py-1.5 rounded-full text-xs bg-[#5d705c]/10 text-[#435442]">🌿 သဘာဝတရား</span>
+              <span class="px-3 py-1.5 rounded-full text-xs bg-[#a97a46]/10 text-[#7d572e]">🍵 ဒေသအစားအစာ</span>
+              <span class="px-3 py-1.5 rounded-full text-xs bg-[#5d705c]/10 text-[#435442]">🕊️ စိတ်၏ လွတ်လပ်မှု</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Second Travel Photo Row (Reversed) -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 order-2 lg:order-1 reveal">
+            <div class="bg-white/70 rounded-2xl p-6 border border-[#5d705c]/20 space-y-3">
+              <span class="font-editorial italic text-sm text-[#a97a46]">Travel Note</span>
+              <h3 class="font-serif-mm text-lg font-semibold">ရိုးရှင်းတဲ့ ပျော်ရွှင်မှု</h3>
+              <p class="mm-body text-xs sm:text-sm text-[var(--ink-muted)]">
+                ဝါးထရံကြားက အသည်းပုံပြတင်းပေါက်လေးနဲ့၊ မြေအိုးထဲက ဟင်းပွဲလေးတွေ…
+                တကယ့် ပျော်ရွှင်မှုဆိုတာ ခမ်းနားတဲ့ နေရာတွေမှာ မဟုတ်ဘဲ
+                စိတ်အေးချမ်းတဲ့ ဒီလို အခိုက်အတန့်လေးတွေမှာပဲ ရှိနေတတ်ပါတယ်။
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 order-1 lg:order-2 reveal">
+            <div class="polaroid tilt-right bg-white p-3 sm:p-4 pb-6 rounded-xl shadow-xl shadow-[#3d4d3c]/12 border border-[#5d705c]/15 max-w-lg mx-auto">
+              <div class="photo-card rounded-lg aspect-[4/3]" data-photo-index="4">
+                <img src="images/photo-05.jpg" alt="ဝါးတဲလေးထဲတွင် အနားယူစားသောက်နေသော သက်သက်" class="w-full h-full object-cover object-center" />
+              </div>
+              <div class="pt-4 flex items-end justify-between gap-2 px-1">
+                <div>
+                  <p class="font-editorial italic text-xs text-[#a97a46]">Bamboo Teahouse • ဝါးတဲလေးထဲက အမှတ်တရ</p>
+                  <p class="text-xs sm:text-[13px] text-[var(--ink)] mt-0.5">အရသာရှိတဲ့ နေ့ရက်လေးတွေကို သိမ်းဆည်းရင်း</p>
+                </div>
+                <span class="text-[#a97a46]/70 text-lg">❋</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3: BECOMING A NUN (MAROON CONTEMPLATIVE) ==================== -->
+    <section id="chapter-3" class="chapter-maroon relative py-20 sm:py-28 px-4 sm:px-6 overflow-hidden">
+      <!-- Soft golden radial glow -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-[#e3b764]/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-5xl mx-auto relative z-10">
+
+        <!-- Chapter Heading -->
+        <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
+          <div class="ornament text-xs font-editorial italic tracking-widest text-[#e6c687]">Chapter Three</div>
+          <p class="text-xs tracking-widest text-[#e6c687]/90 font-medium">အခန်း (၃) — သာသနာ့ဘောင်နှင့် အေးချမ်းရာ</p>
+          <h2 class="font-serif-mm text-2xl sm:text-4xl font-bold mm-heading text-[#fbf5ec]">
+            သီလရှင်ဝတ်ခြင်းနှင့်<br class="hidden sm:inline" /> စိတ်နှလုံး၏ အေးချမ်းမှု
+          </h2>
+          <div class="w-14 h-[2px] bg-[#e6c687]/80 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Centered Monastery Portrait + Story -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Photo: Thila shin in front of golden monastery arch -->
+          <div class="lg:col-span-6 flex justify-center reveal">
+            <div class="relative w-full max-w-sm sm:max-w-[400px]">
+              <div class="absolute -inset-3 rounded-2xl border border-[#e6c687]/35 pointer-events-none"></div>
+              <div class="photo-card rounded-xl shadow-2xl shadow-black/50 border-2 border-[#e6c687]/40 bg-[#2a0f13] aspect-[3/4]" data-photo-index="5">
+                <img src="images/photo-06.jpg" alt="သီလရှင်ဘဝဖြင့် အေးချမ်းတည်ငြိမ်စွာ ရပ်နေသော သက်သက်" class="w-full h-full object-cover object-top" />
+              </div>
+              <p class="text-center font-editorial italic text-xs text-[#e6c687]/80 mt-4 tracking-wide">
+                “Stillness beneath the golden arch.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Narrative -->
+          <div class="lg:col-span-6 space-y-6 reveal">
+            <p class="mm-body text-sm sm:text-base text-[#f3e9dc]/90 text-justify sm:text-left">
+              ဘဝရဲ့ လှုပ်ရှားမှုတွေ၊ ချုပ်ရိုးတွေနဲ့ ခရီးသွားမှတ်တမ်းတွေအားလုံးရဲ့ အလွန်မှာ
+              သက်သက်ဟာ အေးချမ်းတဲ့ သာသနာ့ဘောင်ထဲ ဝင်ရောက်ပြီး <span class="text-[#e6c687] font-medium">တစ်လတာ “သီလရှင်”</span> ဝတ်ဆင်ခဲ့ပါတယ်။
+            </p>
+            <p class="mm-body text-sm sm:text-base text-[#f3e9dc]/80 text-justify sm:text-left">
+              တစ်လတာအတွင်း ဆံပင်တွေ ပယ်ဖျက်ပြီး သီလရှင်ဝတ်ရုံလေးနဲ့ တရားဓမ္မကို အေးချမ်းစွာ ကျင့်ကြံခဲ့သလို၊
+              ရွှေရောင်မုခ်ဦးအောက်က သူမရဲ့ တည်ငြိမ်တဲ့ အပြုံးလေးဟာ ကြည်ညိုအေးချမ်းဖွယ် အမှတ်တရတစ်ခု ဖြစ်ကျန်ခဲ့ပါတယ်။
+              အဲဒီ တစ်လတာ အေးချမ်းမှုတွေကို ရင်ထဲသိမ်းဆည်းပြီး အခုအချိန်မှာတော့ သူမချစ်တဲ့ အပ်ချုပ်စက်လေးဆီ ပြန်လည်ရောက်ရှိလို့နေပါပြီ။
+            </p>
+
+            <!-- 3 Stages Timeline Summary -->
+            <div class="pt-4 border-t border-[#e6c687]/20 space-y-3">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#e6c687]/15 border border-[#e6c687]/40 flex items-center justify-center text-[11px] text-[#e6c687] shrink-0 mt-0.5">၁</span>
+                <p class="text-xs sm:text-sm text-[#f3e9dc]/85">လက်ရာနဲ့ ဘဝကို ရပ်တည်ခဲ့တဲ့ <span class="text-[#e6c687]">အပ်ချုပ်ပညာရှင်</span></p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#e6c687]/15 border border-[#e6c687]/40 flex items-center justify-center text-[11px] text-[#e6c687] shrink-0 mt-0.5">၂</span>
+                <p class="text-xs sm:text-sm text-[#f3e9dc]/85">လောကသဘာဝကို လေ့လာခဲ့တဲ့ <span class="text-[#e6c687]">ခရီးသွားသူ</span></p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#e6c687]/15 border border-[#e6c687]/40 flex items-center justify-center text-[11px] text-[#e6c687] shrink-0 mt-0.5">၃</span>
+                <p class="text-xs sm:text-sm text-[#f3e9dc]/85">တစ်လတာ အေးချမ်းစွာ ဝတ်ဆင်ခဲ့တဲ့ <span class="text-[#e6c687]">သီလရှင်ဘဝ</span></p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#e6c687]/25 border border-[#e6c687]/60 flex items-center justify-center text-[11px] text-[#e6c687] shrink-0 mt-0.5">၄</span>
+                <p class="text-xs sm:text-sm text-[#f3e9dc]/95">အခုအချိန် — စိတ်အေးချမ်းမှုတွေနဲ့အတူ <span class="text-[#e6c687] font-medium">စက်ပြန်ချုပ်နေခြင်း</span></p>
+              </div>
+            </div>
+
+            <!-- Interactive Metta / Sadhu Button -->
+            <div class="pt-4 flex flex-wrap items-center gap-3">
+              <button id="sadhu-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#e6c687] text-[#2d1014] text-xs sm:text-sm font-semibold hover:bg-[#f0d6a3] active:scale-95 transition-all shadow-lg flex items-center gap-2">
+                <span>🙏</span>
+                <span>သာဓု ခေါ်ဆိုမည်</span>
+                <span id="sadhu-count" class="ml-1 px-2 py-0.5 rounded-full bg-[#2d1014]/15 text-[11px]">12</span>
+              </button>
+              <span id="sadhu-toast" class="text-xs text-[#e6c687] opacity-0 transition-opacity duration-300">သာဓု၊ သာဓု၊ သာဓု ပါ 🙏</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EPILOGUE: RETURNING TO SEWING ==================== -->
+    <section id="now" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto text-center space-y-6 reveal">
+        <div class="ornament text-xs font-editorial italic tracking-widest text-[#a97a46]">Now &amp; Beyond</div>
+        <h2 class="font-serif-mm text-2xl sm:text-3xl font-bold mm-heading">
+          အခုအချိန် — အပ်ချုပ်စက်သံလေးဆီ ပြန်လည်ခြင်း
+        </h2>
+        <div class="w-12 h-[2px] bg-[#c78b97] mx-auto rounded-full"></div>
+        <p class="mm-body text-sm sm:text-base text-[var(--ink-muted)]">
+          တစ်လတာ သီလရှင်ဘဝရဲ့ အေးချမ်းမှုနဲ့ ခရီးသွားအတွေ့အကြုံတွေကို ရင်ထဲသိမ်းဆည်းရင်း၊
+          အခုအချိန်မှာတော့ သက်သက်ဟာ သူမချစ်မြတ်နိုးတဲ့ အပ်ချုပ်စက်လေးဆီ ပြန်လည်ရောက်ရှိနေပါပြီ။
+          ပိုပြီး တည်ငြိမ်အေးချမ်းတဲ့ စိတ်နှလုံးနဲ့အတူ လက်ရာမြောက်တဲ့ ဝတ်စုံလေးတွေကို
+          ဆက်လက်ဖန်တီးရင်း ဘဝခရီးကို လှလှပပ ဆက်လျှောက်နေပါတယ်။
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border-soft)] py-8 px-4 text-center text-xs text-[var(--ink-muted)] space-y-2">
+    <p class="font-serif-mm text-sm text-[var(--ink)]">သက်သက် — ဘဝခရီး၏ ပုံပြင်တစ်ပုဒ်</p>
+    <p>Website Design Mockup • Made with warmth &amp; reverence</p>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="ဓာတ်ပုံကြီးကြည့်ရန်">
+    <button id="lb-close" type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors" aria-label="ပိတ်ရန်">✕</button>
+    <button id="lb-prev" type="button" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors" aria-label="ရှေ့ပုံ">‹</button>
+    <button id="lb-next" type="button" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition-colors" aria-label="နောက်ပုံ">›</button>
+
+    <div class="max-w-3xl w-full flex flex-col items-center gap-4">
+      <div class="max-h-[75vh] w-full flex items-center justify-center">
+        <img id="lb-img" src="" alt="" class="max-h-[75vh] max-w-full rounded-xl object-contain shadow-2xl" />
+      </div>
+      <div class="text-center text-white/90 max-w-xl space-y-1 px-2">
+        <p id="lb-chapter" class="text-[11px] font-editorial italic text-[#e6c687] tracking-widest uppercase"></p>
+        <p id="lb-caption" class="text-xs sm:text-sm mm-body"></p>
+        <p id="lb-counter" class="text-[11px] text-white/50 pt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Photo Dataset (All 6 uploaded images)
+    const PHOTOS = [
+      {
+        src: "images/photo-01.jpg",
+        chapter: "Prologue • အဖွင့်",
+        category: "travel",
+        title: "စံပယ်ပန်းဖြူလေးနဲ့ အပြုံး",
+        caption: "ရိုးရာဝတ်စုံအပြာနုလေး၊ စံပယ်ပန်းဖြူလေးနဲ့အတူ ဘုရားရှေ့ အမှတ်တရပုံရိပ်"
+      },
+      {
+        src: "images/photo-02.jpg",
+        chapter: "Chapter 01 • အကျီချုပ်ခြင်း",
+        category: "sewing",
+        title: "မုန့်နှစ်ရောင် ပန်းထိုးဝတ်စုံ",
+        caption: "လက်လုပ်ကြိုးချည်ကြယ်သီးလေးနဲ့ လိမ္မော်၊ အပြာ ပန်းပွင့်လေးတွေ ပေါင်းစပ်ချုပ်လုပ်ထားတဲ့ သက်သက်ရဲ့ လက်ရာ"
+      },
+      {
+        src: "images/photo-03.jpg",
+        chapter: "Chapter 01 • အကျီချုပ်ခြင်း",
+        category: "sewing",
+        title: "ပန်းရောင် ရိုးရာဆန်းသစ်ဝတ်စုံ",
+        caption: "ရင်ဖုံးပေါ်က နူးညံ့တဲ့ ပန်းနုရောင်ကြိုးလိမ်ပန်းကွက်တွေနဲ့ တိုင်းရင်းသားရိုးရာအဆင် တွဲဖက်မှု"
+      },
+      {
+        src: "images/photo-04.jpg",
+        chapter: "Chapter 02 • ခရီးသွားခြင်း",
+        category: "travel",
+        title: "သစ်ပင်ရိပ်အောက်က အေးချမ်းမှု",
+        caption: "ခရီးသွားရင်း အရိပ်ကောင်းတဲ့ သစ်ပင်ကြီးအောက်မှာ ခဏနားပြီး ဘဝရဲ့ အလှတရားတွေကို ခံစားခဲ့စဉ်က"
+      },
+      {
+        src: "images/photo-05.jpg",
+        chapter: "Chapter 02 • ခရီးသွားခြင်း",
+        category: "travel",
+        title: "ဝါးတဲလေးထဲက အမှတ်တရ",
+        caption: "အသည်းပုံပြတင်းပေါက်လေးရှိတဲ့ ဝါးတဲလေးထဲမှာ ရေနွေးကြမ်းလေးသောက်ရင်း ရိုးရှင်းပျော်ရွှင်ခဲ့တဲ့ နေ့လယ်ခင်း"
+      },
+      {
+        src: "images/photo-06.jpg",
+        chapter: "Chapter 03 • သီလရှင်ဝတ်ခြင်း",
+        category: "nun",
+        title: "သာသနာ့ဘောင်ဆီ ခြေချခဲ့ခြင်း",
+        caption: "တစ်လတာ သီလရှင်ဝတ်စဉ်က ရွှေရောင်မုခ်ဦးအောက်မှ အေးချမ်းတည်ငြိမ်တဲ့ အမှတ်တရပုံရိပ်"
+      }
+    ];
+
+    // Reading progress bar
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Scroll Reveal Observer
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbChapter = document.getElementById('lb-chapter');
+    const lbCaption = document.getElementById('lb-caption');
+    const lbCounter = document.getElementById('lb-counter');
+    let currentIdx = 0;
+
+    function openLightbox(idx) {
+      currentIdx = (idx + PHOTOS.length) % PHOTOS.length;
+      const p = PHOTOS[currentIdx];
+      lbImg.src = p.src;
+      lbImg.alt = p.title;
+      lbChapter.textContent = p.chapter;
+      lbCaption.textContent = p.caption;
+      lbCounter.textContent = `${currentIdx + 1} / ${PHOTOS.length}`;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('#story-view .photo-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        openLightbox(parseInt(card.getAttribute('data-photo-index'), 10));
+      });
+    });
+    document.getElementById('open-first-lightbox').addEventListener('click', () => openLightbox(0));
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => openLightbox(currentIdx - 1));
+    document.getElementById('lb-next').addEventListener('click', () => openLightbox(currentIdx + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+      if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+    });
+
+    // Sadhu Counter (persisted safely)
+    const sadhuBtn = document.getElementById('sadhu-btn');
+    const sadhuCountEl = document.getElementById('sadhu-count');
+    const sadhuToast = document.getElementById('sadhu-toast');
+    let sadhuCount = 12;
+    try {
+      const saved = parseInt(localStorage.getItem('thet_thet_sadhu'), 10);
+      if (!isNaN(saved) && saved >= 12) sadhuCount = saved;
+    } catch (_) {}
+    sadhuCountEl.textContent = String(sadhuCount);
+
+    let toastTimer = null;
+    sadhuBtn.addEventListener('click', () => {
+      sadhuCount += 1;
+      sadhuCountEl.textContent = String(sadhuCount);
+      try { localStorage.setItem('thet_thet_sadhu', String(sadhuCount)); } catch (_) {}
+      sadhuToast.style.opacity = '1';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { sadhuToast.style.opacity = '0'; }, 2400);
+    });
+
+    </script>
+</body>
+</html>
